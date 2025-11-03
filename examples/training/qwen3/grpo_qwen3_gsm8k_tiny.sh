@@ -1,12 +1,10 @@
 #!/bin/bash
 
-# Flags for Neuron compilation - optimized for faster compilation
+# Flags for Neuron compilation
 export NEURON_CC_FLAGS="--model-type transformer --retry_failed_compilation"
 export NEURON_FUSE_SOFTMAX=1
 export NEURON_RT_ASYNC_EXEC_MAX_INFLIGHT_REQUESTS=3
 export MALLOC_ARENA_MAX=64
-# Speed up compilation (opt-level 2 is faster than default 3, with minimal performance impact)
-export NEURON_CC_FLAGS="${NEURON_CC_FLAGS} --opt-level 2"
 
 # Variables for training - Tiny configuration for 0.6B model (for quick testing)
 PROCESSES_PER_NODE=32
