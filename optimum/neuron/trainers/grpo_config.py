@@ -24,6 +24,17 @@ class NeuronGRPOConfig(NeuronTrainingArguments, GRPOConfig):
         self.eval_steps = None
         super().__post_init__()
 
+        # Optional reference model controls (backward compatible)
+        # - ref_model_name_or_path: defaults to policy model id when None
+        # - ref_model_device: one of {"xla","cpu"}; None -> follow policy device
+        # - ref_model_dtype: None -> follow policy dtype
+        if not hasattr(self, "ref_model_name_or_path"):
+            setattr(self, "ref_model_name_or_path", None)
+        if not hasattr(self, "ref_model_device"):
+            setattr(self, "ref_model_device", None)
+        if not hasattr(self, "ref_model_dtype"):
+            setattr(self, "ref_model_dtype", None)
+
         # TRL>=0.24 expects steps_per_generation to be defined
         try:
             steps_pg = getattr(self, "steps_per_generation", None)
